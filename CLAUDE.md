@@ -143,7 +143,7 @@ Seeded test logins (password `password123`): member@, songs.head@ (dept 6), budg
 - Containers per destination: `felege-web-<destination>` (app, waits for the database, runs migrations, then starts the server) and `felege-db-<destination>` (Postgres 17 accessory, no published port, volume `felege-<destination>-pgdata`). Uploads: volume `felege-<destination>-uploads`. Both destinations run on the same server
 - Cloudflare proxies `staging.felegeyordanos.org` and `app.felegeyordanos.org` (SSL mode Full (strict)); kamal-proxy serves the Cloudflare origin certificate (`*.felegeyordanos.org`)
 - Reference data that the code depends on (departments, member types) is added by migrations, not by the seed
-- Members come from the Sunday School register: `libs/db/scripts/members-from-register.py` (real data in production only; `--fake N` for staging). The export and the generated SQL contain personal data and never go into the repo
+- Members come from the Sunday School register: `libs/db/scripts/members-from-register.py` (real data in production only; `--fake N` for staging). Member IDs end in four or five digits (`SSU/01/03/05/0719` is id 719), stored as the register writes them. `--skip-ids A-B,...` leaves ids out, `--regular-ids FILE` gives those ids the type `Regular` whatever the register says; stderr prints counts only. The SQL is one transaction, piped straight into psql (no file), and stops when an incoming id exists with a different `member_id`. The export and the generated SQL contain personal data and never go into the repo
 - Server setup (users, firewall, Docker, database backups) lives in the private repo `felege-yordanos-infra`
 
 ## Design System, Language and Theme
